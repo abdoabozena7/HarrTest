@@ -204,7 +204,7 @@ class ExecutionGateTests(unittest.TestCase):
                 'review_questions': ['Does keyboard dismissal restore focus?']}}}), encoding='utf-8')
             rejected = subprocess.run(
                 [sys.executable, '-B', str(ROOT / 'scripts/team.py'), '--project', tmp,
-                 'quickstart', '--spec', str(spec)], capture_output=True, text=True,
+                 'quickstart', '--spec', spec.name], capture_output=True, text=True,
             )
             self.assertNotEqual(rejected.returncode, 0)
             self.assertIn('focused-review', rejected.stdout + rejected.stderr)
