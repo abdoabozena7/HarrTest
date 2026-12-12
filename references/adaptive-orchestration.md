@@ -1,0 +1,141 @@
+# Adaptive orchestration and codebase fit
+
+Apply this internal preflight to every code-changing task, regardless of model or
+host. The coordinator owns this decision, not the user. It is not a new public
+planning phase, a fixed agent roster, or a new proof schema. Use the existing
+execution threshold, Team, preservation and Corporate gates.
+
+## 1. Read before design, design before writes
+
+For existing code, inspect the current checkout and applicable repository and
+directory instructions (for example AGENTS.md, CONTRIBUTING.md, project-specific
+rules). Locate the real entrypoint and trace relevant callers, callee boundaries
+and data flow. Read the closest analogous feature and its tests; inspect
+configuration, dependency/lock files and error paths where relevant. Check for
+uncommitted user changes without overwriting them. Use search to locate source,
+then read the actual implementations; file names and summaries are not evidence.
+
+Before the first edit, the coordinator must be able to identify:
+
+- Actual entrypoint and intended owning module/symbol, with source paths.
+- Closest valid analogue and existing utility, interface, pattern or extension
+  point to reuse. If none exists, state what was searched and why a new
+  abstraction is needed.
+- Local conventions: layering, naming, types, imports, configuration, logging,
+  errors, dependency injection, async/concurrency, test fixtures and formatting,
+  as applicable. Prefer project-specific patterns over generic preferences.
+- Existing behavior, caller compatibility, trust boundaries and test oracles
+  that must remain intact. Note user changes and uncertain or conflicting facts.
+- A minimal compatible change surface and the actual checks for it.
+
+This is scoped discovery, not a whole-repository scan. Expand when the source
+disagrees with the initial plan. Do not choose a new folder, duplicate service,
+dependency, wrapper, public API or architectural style merely because it is
+familiar. Follow higher-priority repository policy and user requirements; do not
+copy known unsafe patterns blindly. Explain necessary deviations and test them.
+A greenfield task still checks workspace rules and existing scaffolding; record
+absence of relevant precedents rather than inventing examples.
+
+If required source is unavailable, pause the affected edit and report the
+specific missing evidence; continue independent authorized work if possible.
+Do not claim the codebase was inspected based on a remote summary or memory.
+
+## 2. Design the team internally
+
+After discovery, map user outcomes to work and potential failures. For each
+candidate role, define the following concise internal card:
+
+| Field | What to decide |
+| --- | --- |
+| Purpose | Unique deliverable or risk question that improves this result |
+| Inputs | Actual paths/symbols, requirements, contracts and dependencies |
+| Ownership | Exact exclusive write paths, or explicitly read-only |
+| Output | Observable artifact, patch, findings or test evidence |
+| Acceptance | Specific check, expected result and what would falsify it |
+| Order | Dependencies, parallel eligibility and handoff destination |
+| Why | Quality benefit versus overlap, context loss and coordination cost |
+
+Combine roles that share a mutable invariant. Resolve unstable contracts before
+parallel implementation. Never create agents per file, arbitrary quota, or
+generic quality layer. Prefer parallel *independent* work, not simultaneous
+writes to coupled components. Keep one integration owner for shared contracts,
+locks and generated files. Review-only agents must not become hidden writers.
+
+Evaluate execution-threshold-v1 with real signals after discovery. Direct or
+explicitly read-only work retains zero native workers and zero proof ceremony;
+the coordinator performs relevant checks itself. On managed tiers use the
+required native owner(s) and independent QA. Select additional read-only
+specialists only when a concrete risk needs genuinely separate scrutiny (for
+example architecture placement, migration rollback, a visual detail or a
+performance workload). Dispatch through the actual host API, keep distinct
+identities and findings, and do not grant them product writes or recursive
+delegation. Respect host caps, spending restrictions, company privacy rules and
+user instructions; serialize when shared resources would conflict.
+
+The formal Team packets, identities, receipts, integration and QA rules remain
+unchanged. Supplemental reviewers are advisory evidence, not automatically
+verified Team actors. Record their source-backed findings and actual invocation
+IDs in existing private planning/evidence context when managed; formal QA must
+independently reconcile relevant findings and run its required checks. If tools
+are unavailable, perform a separate serial review when allowed and label it
+non-independent; never fabricate a worker or a passing managed gate.
+
+## 3. Bind the design to the existing workflow
+
+For direct changes retain the decisions internally, implement in the current
+agent and inspect the final diff against the local precedent; do not introduce a
+new file or ceremony just to record the preflight.
+
+For managed quickstart, include the evaluated threshold, source paths in
+read_sources (or validation_context only for protected unchanged inputs),
+source-backed architectural decisions in contract, and task-specific briefs
+with scoped outputs and independent checks. Reviewed Team/root plans use
+their existing scope_evidence, responsibility, interface, check and source
+bindings. Maintain the existing TODO/requirement ledger and preservation
+inventory; do not invent duplicate tracking formats. Do not add an unlisted
+writer or change a sealed plan behind the gates.
+
+Every implementation owner independently reads its relevant actual source and
+closest analogue before modifying its own files. If its observed placement or
+contract conflicts with the assignment, it returns the source evidence to the
+coordinator before editing outside scope. Send native packets exactly as emitted.
+
+Replan on material new evidence, preserve previous decisions and failed checks,
+and use the existing repair/admission mechanism. Never let a reviewer repair a
+product file directly or let one agent certify its own implementation as
+independent evidence.
+
+## 4. Verify company-code fit independently
+
+A pass requires more than executing successfully. Compare the integrated diff
+with the original call path and analogue. Check location, reuse, dependency
+direction, conventions, error/logging behavior, test style, compatibility and
+whether a future maintainer would find the change in the expected module.
+Identify concrete mismatches by path/symbol, expected precedent and observation.
+Route blockers through the existing architecture layer and owner repair loop;
+retest current source. Keep necessary deviations and their justification visible.
+Run the normal test/lint/typecheck/build and task-specific acceptance checks
+where applicable. A passing runtime check does not waive a confirmed
+architecture failure. Missing evidence is not a pass.
+
+## 5. Examples (illustrative, not mandatory role lists)
+
+- **Existing company API feature:** Trace route -> service -> repository and
+  read a similar endpoint plus its fixtures. Keep one implementation owner if
+  the change shares the service contract; independent QA checks actual callers,
+  old/new behavior and architecture. Add a read-only authorization reviewer
+  only if access control is materially affected.
+- **Visual game overhaul:** Identify actual rendering, assets and behavior
+  interfaces; split genuinely independent environment and vehicle visuals only
+  when write scopes and interfaces permit. Keep animation and geometry coupled
+  with their owner. Add a focused visual reviewer with real captures and a
+  behavior-preservation check; never split just to increase agent count.
+- **Localized typo or small compatible fix:** Read the affected code and closest
+  precedent, choose direct execution, test and inspect diff. No native workers.
+- **Migration or concurrency change:** Resolve schema/ordering first, use one
+  owner for the invariant, schedule distinct read-only rollback or race checks
+  if warranted; use the required Corporate or managed gate and test real paths.
+
+The goal is maintainable code that belongs in the project, plus credible
+verification. Neither maximum agent count nor generic clean-code advice is a
+quality metric.

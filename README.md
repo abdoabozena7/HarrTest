@@ -22,6 +22,15 @@ scoped, and refuses verified completion while mandatory work or evidence is open
 
 ## How it works
 
+Before any code edit, HarrTest requires an internal [adaptive orchestration and
+codebase-fit preflight](references/adaptive-orchestration.md): trace the actual
+entrypoint and nearest analogous implementation, identify placement, reusable
+abstractions and local conventions, then choose task-specific owners and checks.
+This is not another user-facing planning phase. Direct tasks retain zero native
+workers; managed tasks may use focused read-only specialists for distinct risks,
+while the existing independent QA and evidence gates remain mandatory. Passing
+tests alone cannot waive a concrete architecture-fit failure.
+
 ![HarrTest workflow: record intent and baseline, dispatch scoped owners, integrate, run independent QA, and verify current evidence. Failed checks go back to the responsible owner.](visual/workflow.svg)
 
 For an existing system, agree on what must stay unchanged before anyone

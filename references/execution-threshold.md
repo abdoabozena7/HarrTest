@@ -4,6 +4,12 @@ HarrTest scales execution ceremony to **explicit user intent** and **actual task
 Ordinary daily work stays fast and direct—zero subagents, zero unrequested git
 branches/worktrees, and zero `.runtime-proof/` state files.
 
+Complete the mandatory [internal codebase-fit and team-design preflight](adaptive-orchestration.md)
+for code changes before classifying the task. Read-only discovery is not ceremony.
+Do not use a fixed number of agents, inflate risk, or waive source inspection to
+reach a preferred tier. Direct mode retains zero native workers; additional
+read-only specialists on managed tiers are advisory and cannot replace required QA.
+
 ## 1. Two Mandatory Questions Before Any Ceremony
 
 Evaluate both dimensions before spawning workers, creating `.runtime-proof/`, or

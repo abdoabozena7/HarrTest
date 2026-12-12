@@ -1,4 +1,4 @@
 interface:
   display_name: "HarrTest"
-  short_description: "Scale from direct execution on ordinary tasks to verified subagent QA on high-risk changes."
-  default_prompt: "Use HarrTest proportionally: execute ordinary tasks directly without subagent or branch ceremony, and apply scoped implementation owners plus independent QA when task risk or user intent crosses the threshold."
+  short_description: "Inspect existing code, adapt agent roles to each task, and verify project-fit changes."
+  default_prompt: "Use HarrTest: inspect the real codebase and its nearest analogous implementation before editing, choose task-specific roles and checks internally, execute ordinary tasks directly, and use scoped native owners plus independent QA for managed work. Verify codebase fit as well as behavior."

@@ -99,6 +99,15 @@ class ExistingCodeTeam(unittest.TestCase):
         self.assertFalse(result['passed'])
         self.assertEqual(list(self.project.glob('*.py')), [self.project / 'calc.py'])
 
+    def test_packets_require_source_grounded_codebase_fit(self):
+        _, _, _, _, qa_packet = self.complete()
+        owner = self.dispatch['ready'][0]['message']
+        self.assertIn('Before editing, inspect the actual relevant entrypoint', owner)
+        self.assertIn('nearest analogous implementation and tests', owner)
+        self.assertIn('Report a source-backed contract or placement conflict before editing', owner)
+        self.assertIn('architecture-fit failures as blocking even if runtime tests pass', qa_packet['message'])
+        self.assertIn('nearest valid source analogue', qa_packet['message'])
+
     def test_copilot_name_alone_cannot_claim_native_identity(self):
         self.plan['host'] = {'kind': 'copilot'}
         self.complete()

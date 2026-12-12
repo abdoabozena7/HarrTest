@@ -54,7 +54,12 @@ def instruction_block(skill_path):
 ## Evidence before accepting a software change
 For implementation, debugging, refactoring or coding-agent workflow tasks,
 load the `harrtest` skill at `{skill_path.as_posix()}/SKILL.md` before changing code.
-Evaluate the `execution-threshold-v1` contract first (`scripts/execution_gate.py` /
+Before editing or delegating, complete the skill's mandatory internal preflight:
+read the real entrypoint, nearest analogous implementation, tests and local
+repository conventions; decide placement, reuse, task-specific roles and checks.
+No extra user-facing plan or state file is required. Verify the diff against
+those source precedents, not just passing tests.
+Evaluate the `execution-threshold-v1` contract before execution ceremony (`scripts/execution_gate.py` /
 `team.py threshold`): keep ordinary work (`read-only` queries, data fetching,
 scripts, single-page UI, small localized 1-3 file fixes) in `direct` mode—execute
 and verify directly in the current agent with zero subagents, zero unrequested

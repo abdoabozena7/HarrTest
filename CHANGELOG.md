@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Require source-grounded internal preflight before coding or delegation:
+  trace entrypoints, analogous implementations and tests; derive placement,
+  reuse and repository conventions. Design the agent team around task-specific
+  outputs, dependencies and independent risk checks, preserving direct mode and
+  all existing admission, ownership and QA gates. Managed QA checks architecture
+  fit against real source even when functional tests pass.
+
 - Add the `execution-threshold-v1` contract (`scripts/execution_gate.py`,
   `team.py threshold`, `assets/templates/execution-threshold.json`, and
   `references/execution-threshold.md`) and make `SKILL.md` evaluate user intent
