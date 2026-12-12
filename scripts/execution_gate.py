@@ -65,6 +65,7 @@ SIGNAL_KEYS = frozenset({
     'shared_public_contract',
     'high_risk_domains',
     'conflicting_checkouts',
+    'review_questions',
 })
 
 
@@ -136,6 +137,13 @@ def evaluate(payload: dict, *, env: dict[str, str] | None = None) -> dict:
     independent_checks = _bool_field(raw_signals, 'independent_checks', False)
     shared_public_contract = _bool_field(raw_signals, 'shared_public_contract', False)
     conflicting_checkouts = _bool_field(raw_signals, 'conflicting_checkouts', False)
+
+    review_questions = raw_signals.get('review_questions', [])
+    _require(isinstance(review_questions, list) and all(isinstance(q, str) and 12 <= len(q.strip()) <= 500 for q in review_questions),
+             'task_signals.review_questions must be a list of specific bounded review questions')
+    review_questions = [q.strip() for q in review_questions]
+    _require(len(review_questions) == len(set(review_questions)) and len(review_questions) <= MAX_DELIVERABLES,
+             'review_questions must be distinct and bounded')
 
     raw_risks = raw_signals.get('high_risk_domains', [])
     _require(isinstance(raw_risks, list) and all(isinstance(r, str) for r in raw_risks)
@@ -253,7 +261,17 @@ def evaluate(payload: dict, *, env: dict[str, str] | None = None) -> dict:
             )
 
         user_requested_managed = requested_subagents or explicit_mode in {'subagents', 'team'}
-        if not user_requested_managed and not intrinsic_reasons:
+        if not user_requested_managed and not intrinsic_reasons and review_questions:
+            tier = 'focused-review'
+            needs_subagents = True
+            needs_independent_qa = False  # Formal Team QA is not part of this route.
+            max_owners = 1
+            split_allowed = False
+            ceremony = 'none'
+            reasons.append('Below managed threshold; concrete failure questions justify read-only specialist review.')
+            contract_summary = ('Parent is sole product writer. Dispatch real read-only specialists for distinct review questions; '
+                                'reconcile findings and run meaningful checks. No quickstart, Team admission or proof state.')
+        elif not user_requested_managed and not intrinsic_reasons:
             tier = 'direct'
             needs_subagents = False
             needs_independent_qa = False
@@ -316,6 +334,7 @@ def evaluate(payload: dict, *, env: dict[str, str] | None = None) -> dict:
         'reasons': reasons,
         'isolation_note': isolation_note,
         'execution_contract': contract_summary,
+        **({'review_questions': review_questions} if review_questions else {}),
     }
 
 
@@ -353,6 +372,8 @@ def payload_from_cli(args: argparse.Namespace) -> dict:
         task_signals['high_risk_domains'] = args.risk
     if args.conflicting_checkouts:
         task_signals['conflicting_checkouts'] = True
+    if args.review_question:
+        task_signals['review_questions'] = args.review_question
     return {'schema': SCHEMA, 'user_intent': user_intent, 'task_signals': task_signals}
 
 
@@ -375,6 +396,8 @@ def add_cli_arguments(parser: argparse.ArgumentParser, *, input_flag: str = '--i
                         help='Task changes a shared public CLI/API/schema contract with external callers')
     parser.add_argument('--risk', action='append', choices=sorted(RISK_DOMAINS),
                         help='Applicable high-risk domain (repeatable)')
+    parser.add_argument('--review-question', action='append',
+                        help='Concrete independent review question (repeatable)')
     parser.add_argument('--conflicting-checkouts', action='store_true',
                         help='Parallel steps cannot safely share one working tree')
     parser.add_argument('--requested-subagents', action='store_true',

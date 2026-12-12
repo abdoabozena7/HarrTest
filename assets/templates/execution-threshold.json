@@ -16,6 +16,7 @@
     "independent_checks": false,
     "shared_public_contract": false,
     "high_risk_domains": [],
-    "conflicting_checkouts": false
+    "conflicting_checkouts": false,
+    "review_questions": []
   }
 }

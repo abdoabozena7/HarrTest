@@ -7,8 +7,9 @@ branches/worktrees, and zero `.runtime-proof/` state files.
 Complete the mandatory [internal codebase-fit and team-design preflight](adaptive-orchestration.md)
 for code changes before classifying the task. Read-only discovery is not ceremony.
 Do not use a fixed number of agents, inflate risk, or waive source inspection to
-reach a preferred tier. Direct mode retains zero native workers; additional
-read-only specialists on managed tiers are advisory and cannot replace required QA.
+reach a preferred tier. Direct mode retains zero native workers; focused-review
+adds distinct read-only specialists only below managed thresholds. Supplemental
+reviewers on managed tiers cannot replace required QA.
 
 ## 1. Two Mandatory Questions Before Any Ceremony
 
@@ -40,6 +41,11 @@ splitting files across owners:
        shared public-contract blast radius (`direct`, `0` subagents).
      - Small `greenfield_product` (1–3 files, single cohesive deliverable, no
        `visual_craft_system` detail gate): `direct`, `0` subagents.
+   - **Focused review (`focused-review`):** Nontrivial below-managed-threshold
+     changes may supply distinct, concrete source-grounded `review_questions`
+     (CLI: repeatable `--review-question`). Parent is sole writer; actual
+     read-only reviewers; no Team/proof ceremony. Never use this to downgrade
+     existing managed/Corporate triggers or override explicit direct/read-only.
    - **Substantial single-owner work (`managed-single`):**
      Crosses the threshold when modifying a `cross_cutting_change`, a
      `shared_public_contract` combined with a high-risk domain or 4+ write files,
@@ -71,7 +77,6 @@ python -B <skill>/scripts/team.py --project . threshold --spec .runtime-proof/th
 
 When `.runtime-proof/quickstart.json` includes an optional `"threshold"` object,
 `team.py quickstart` validates it before creating any proof or Team directory:
-- Rejects `read-only` and `direct` tasks cleanly so ordinary work is never
-  forced through subagent ceremony.
+- Rejects `read-only`, `direct`, and `focused-review` tasks before Team ceremony.
 - Rejects multi-owner `tasks` lists whenever `split_allowed` is `false` or
   `len(tasks) > max_implementation_owners`.

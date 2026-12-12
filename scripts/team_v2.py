@@ -521,9 +521,9 @@ def quickstart(project, spec, *, request_file=None):
         import execution_gate
         threshold_result = execution_gate.evaluate(spec['threshold'])
         t.require(
-            threshold_result['needs_subagents'],
-            f'Task resolved to execution tier "{threshold_result["tier"]}" (needs_subagents=false): '
-            'execute directly in the current checkout without quickstart or subagents ('
+            threshold_result['needs_subagents'] and threshold_result['tier'] != 'focused-review',
+            f'Task resolved to execution tier "{threshold_result["tier"]}": '
+            'execute its lightweight route in the current checkout without quickstart ('
             + '; '.join(threshold_result['reasons']) + ')'
         )
     goal_id = spec.get('id', 'mission')
@@ -825,8 +825,8 @@ def quickstart(project, spec, *, request_file=None):
             'outputs': integration_outputs,
             'quality_review': REVIEW_LOOP,
             'check': spec.get('integration_check') or (
-                'Inspect full git diff, run independent adversarial 6-angle probe (functionality, preservation, '
-                'error atomicity, security/aliasing, performance/streaming, test validity), and run upstream + new tests.'
+                'Inspect the full diff and local source precedents; independently test task-specific failure modes, '
+                'cover applicable quality layers and run upstream + new tests with the project runner.'
             ),
             'timeout_seconds': int(spec.get('timeout_seconds', max(180, acceptance_chk['timeout_seconds']))),
             **({'detail_review': spec['detail_review']} if spec.get('detail_review') else {}),
@@ -1051,9 +1051,9 @@ def packet(project, state, task, *, admission=None, managed=None):
             'product files) ONLY on Exclusive product paths above, and create every planned new file in '
             'that list; editing any unlisted file fails native verification. '
             'Implement and test only your scope; return boundary conflicts to the coordinator. '
-            'Before handoff: check invalid-input/error atomicity (no partial writes or leaked temp files), '
-            'path/symlink/hardlink/alias safety, streaming/hot-path performance invariants, and run BOTH your '
-            'new tests AND existing regression tests with the project test runner (fixing any warning-as-error '
+            'Before handoff: test the assignment-specific failure modes and applicable error atomicity, security, resilience '
+            'and performance invariants (e.g. alias safety for filesystem changes, incremental behavior for streaming). '
+            'Run BOTH your new tests AND existing regression tests with the project test runner (fixing any warning-as-error '
             'or test-helper signature bugs). Use .runtime-proof for scratch files.\n'
             'Acceptance:\n' + '\n'.join(f'- {x}: {plan["outcomes"][x]}' for x in task['outcomes']) + '\n'
             'Complete your owned TODOs and hand off in ONE command (supply a concrete summary in --note):\n'
@@ -1442,15 +1442,15 @@ def qa_packet(project, state, receipt, *, include_context=True):
             'Independently compare placement, reuse, layering, naming, error handling and test conventions with the original '
             'entrypoint and nearest valid source analogue. Cite paths/symbols, explain necessary deviations, and treat concrete '
             'architecture-fit failures as blocking even if runtime tests pass. Expand inspection as needed.\n'
-            'EXECUTE THIS EXACT 4-STEP ADVERSARIAL QA WORKFLOW (start focused; expand for required evidence):\n'
-            '1) Diff & Scope Audit (1 call): Run `git --no-pager status --short` and `git --no-pager diff HEAD` to inspect all '
+            'Design finite independent checks from the shared contract, integration check, actual source and task-specific failure questions. '
+            'Do not substitute generic filesystem tests for unrelated product risks. Use the project runtime and runner.\n'
+            'EXECUTE THIS 4-STEP ADVERSARIAL QA WORKFLOW (expand for required evidence):\n'
+            '1) Diff & Scope Audit: Run `git --no-pager status --short` and `git --no-pager diff HEAD`; inspect new files and the recorded pre-edit baseline to distinguish existing user changes from this task. Review all '
             'changes against the contract and confirm no unauthorized files or runtime dependencies were added.\n'
-            '2) Write Adversarial Probe `.runtime-proof/qa_probe.py` (1 call): Write one self-contained Python script that '
-            'tests all 6 angles: (a) Functionality & every prompt clause, (b) Preservation & error/partial-parse/mid-stream '
-            'atomicity (existing files stay byte-identical, no temp leaks, exact exit codes), (c) Security (symlink/hardlink/'
-            'input-alias clobbering, cwd shifts, secret/metadata non-leakage), (d) Performance/streaming & sync/async bridge '
-            'incremental behavior, (e) Newly authored + upstream regression tests via pytest, (f) Architecture/scope.\n'
-            '3) Run `.runtime-proof/qa_probe.py` once (1 call) to observe actual pass/fail results.\n'
+            '2) Choose or write a finite independent executable check using project tools; private scratch probes may live in .runtime-proof. '
+            'Cover task-specific functionality, preservation, architecture, security, performance and resilience with concrete failure cases '
+            'and source-backed applicability reasoning. Run new and upstream tests using the project runner. Do not edit product files.\n'
+            '3) Execute the independent check and inspect actual output/artifacts; repeat affected checks when needed.\n'
             f'4) Write `{summary_path}` and run `qa-submit` in ONE turn (auto-writes `{evidence}` via review-input bindings):\n'
             '   JSON format for PASS:\n'
             '   {"reviewer": "independent-qa", "quality_layers": {\n'
@@ -1465,7 +1465,7 @@ def qa_packet(project, state, receipt, *, include_context=True):
             f'"layers": ["..."], "observations": "Expected X, observed Y"}}}}` using owner in [{owners_list}] or null.)\n'
             '   Command:\n'
             f'   {qa_sub_cmd} --summary {summary_path} --verdict pass -- ACTUAL_ARGV\n'
-            '   (Replace `pass` with `fail` if ANY defect was observed, and replace ACTUAL_ARGV with `<python> -B .runtime-proof/qa_probe.py`.)'
+            '   (Replace `pass` with `fail` for blocking defects or missing required evidence; replace ACTUAL_ARGV with the actual finite independent command.)'
         )
     else:
         message = (f'You are independent QA. Project: {Path(project).resolve().as_posix()}.\n'

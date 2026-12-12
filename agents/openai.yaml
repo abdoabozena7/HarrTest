@@ -1,4 +1,4 @@
 interface:
   display_name: "HarrTest"
-  short_description: "Inspect existing code, adapt agent roles to each task, and verify project-fit changes."
-  default_prompt: "Use HarrTest: inspect the real codebase and its nearest analogous implementation before editing, choose task-specific roles and checks internally, execute ordinary tasks directly, and use scoped native owners plus independent QA for managed work. Verify codebase fit as well as behavior."
+  short_description: "Understand the project, choose adaptive execution and verify task-specific risks."
+  default_prompt: "Use HarrTest: inspect the actual code and local precedents, design task-specific roles and failure checks internally, then choose direct, focused read-only review, or managed execution. Preserve project conventions, features and required verification gates."

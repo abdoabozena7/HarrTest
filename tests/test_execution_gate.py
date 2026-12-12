@@ -147,11 +147,31 @@ class ExecutionGateTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     execution_gate.evaluate(payload, env={})
 
+    def test_focused_review_is_optional_and_does_not_downgrade_managed(self):
+        questions = ['Does modal focus return to the trigger on keyboard dismissal?']
+        signals = {'kind': 'single_surface', 'estimated_write_files': 2, 'review_questions': questions}
+        result = execution_gate.evaluate({'task_signals': signals}, env={})
+        self.assertEqual(result['tier'], 'focused-review')
+        self.assertTrue(result['needs_subagents'])
+        self.assertFalse(result['needs_independent_qa'])
+        self.assertEqual(result['max_implementation_owners'], 1)
+        self.assertFalse(result['split_allowed'])
+        self.assertEqual(result['runtime_ceremony'], 'none')
+        self.assertEqual(result['review_questions'], questions)
+        for mode in ('direct', 'read_only_plan', 'team', 'corporate'):
+            with self.subTest(mode=mode):
+                r = execution_gate.evaluate({'user_intent': {'explicit_mode': mode}, 'task_signals': signals}, env={})
+                self.assertEqual(r['tier'], {'direct': 'direct', 'read_only_plan': 'read-only', 'team': 'managed-single', 'corporate': 'corporate'}[mode])
+        r = execution_gate.evaluate({'task_signals': dict(signals, kind='cross_cutting_change')}, env={})
+        self.assertEqual(r['tier'], 'managed-single')
+        with self.assertRaises(ValueError):
+            execution_gate.evaluate({'task_signals': dict(signals, review_questions=['QA'])}, env={})
+
     def test_template_and_cli_entrypoints_work_end_to_end(self):
         template = ROOT / 'assets/templates/execution-threshold.json'
         direct_run = subprocess.run(
             [sys.executable, '-B', str(ROOT / 'scripts/execution_gate.py'), '--input', str(template)],
-            capture_output=True, text=True, env={'PATH': ''},
+            capture_output=True, text=True,
         )
         self.assertEqual(direct_run.returncode, 0, direct_run.stderr)
         parsed = json.loads(direct_run.stdout)
@@ -171,6 +191,24 @@ class ExecutionGateTests(unittest.TestCase):
             out = json.loads(team_cli.stdout)
             self.assertEqual(out['tier'], 'direct')
             self.assertEqual(out['runtime_ceremony'], 'none')
+            focused = subprocess.run(
+                [sys.executable, '-B', str(ROOT / 'scripts/team.py'), '--project', tmp,
+                 'threshold', '--kind', 'single_surface', '--review-question',
+                 'Does keyboard dismissal restore the previously focused control?'],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(focused.returncode, 0, focused.stderr)
+            self.assertEqual(json.loads(focused.stdout)['tier'], 'focused-review')
+            spec = Path(tmp) / 'spec.json'
+            spec.write_text(json.dumps({'threshold': {'task_signals': {'kind': 'single_surface',
+                'review_questions': ['Does keyboard dismissal restore focus?']}}}), encoding='utf-8')
+            rejected = subprocess.run(
+                [sys.executable, '-B', str(ROOT / 'scripts/team.py'), '--project', tmp,
+                 'quickstart', '--spec', str(spec)], capture_output=True, text=True,
+            )
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn('focused-review', rejected.stdout + rejected.stderr)
+            self.assertFalse((Path(tmp) / '.runtime-proof').exists())
 
 
 if __name__ == '__main__':

@@ -80,6 +80,19 @@ independently reconcile relevant findings and run its required checks. If tools
 are unavailable, perform a separate serial review when allowed and label it
 non-independent; never fabricate a worker or a passing managed gate.
 
+## Focused review without a production team
+
+For a nontrivial task below managed thresholds, supply concrete independent
+failure questions to select focused-review. Parent is the only writer. Give
+each native reviewer the original task, actual source paths/symbols, nearest
+precedent, distinct failure hypothesis, evidence/check, timing dependency and
+explicit read-only product scope. No recursive delegation. Ask for expected
+versus observed, paths, reproduction/check and uncertainty. Retain actual
+invocation identity and reconcile findings. No proof state is required; do not
+claim formal Team verification. If tools unavailable, label self-review as
+non-independent. No specialist for trivial work. Existing managed and Corporate
+triggers take precedence.
+
 ## 3. Bind the design to the existing workflow
 
 For direct changes retain the decisions internally, implement in the current

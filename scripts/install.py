@@ -51,46 +51,18 @@ def backup(path):
 
 def instruction_block(skill_path):
     return f'''{START}
-## Evidence before accepting a software change
-For implementation, debugging, refactoring or coding-agent workflow tasks,
-load the `harrtest` skill at `{skill_path.as_posix()}/SKILL.md` before changing code.
-Before editing or delegating, complete the skill's mandatory internal preflight:
-read the real entrypoint, nearest analogous implementation, tests and local
-repository conventions; decide placement, reuse, task-specific roles and checks.
-No extra user-facing plan or state file is required. Verify the diff against
-those source precedents, not just passing tests.
-Evaluate the `execution-threshold-v1` contract before execution ceremony (`scripts/execution_gate.py` /
-`team.py threshold`): keep ordinary work (`read-only` queries, data fetching,
-scripts, single-page UI, small localized 1-3 file fixes) in `direct` mode—execute
-and verify directly in the current agent with zero subagents, zero unrequested
-git branches/worktrees, and no `.runtime-proof/` ceremony.
-When explicit user intent or task risk crosses the threshold (`managed-single`,
-`team-parallel`, or `corporate`), read the existing architecture, contracts,
-callers, dependencies and tests, retain the exact request and a source-qualified
-baseline before editing, and preserve existing behavior and user changes.
-Use `team.py quickstart` (`1` owner + `1` independent QA worker) for cohesive
-managed changes; split across multiple native implementation owners only when
-deliverables have disjoint write scopes, a stable interface, and independent
-checks. Never invent delegation, create unrequested branches/worktrees, or add
-token glue edits. Require integration and independent testing on managed tiers:
-IMPLEMENTED is not VERIFIED. Load visual, browser or simulation instructions
-only when those criteria apply.
-Assess functionality, preservation, architecture, security, performance and
-resilience according to the change's actual impact and project policy. Required
-checks must pass; unavailable evidence remains UNVERIFIED. NOT_APPLICABLE needs
-cited impact reasoning and independent review. Do not let an aggregate score waive
-a failed layer. Replay preserved behavior and retain measured before/after results.
-For substantive or enrolled existing-code work, follow `references/corporate-workflow.md`:
-schema-4 `corporate-v1` roots bind baseline, context, decisions and quality evidence;
-schema-2 Team plans support narrow changes, dependencies and validation-only
-integration. Preserve the original meaning of active schema-2/3 roots and schema-1
-teams. Legacy Gold work continues under `references/v4-gold.md`.
-Run `scripts/team.py --project . verify --team <id>` (and `scripts/root_gate.py verify --goal <goal-dir>`
-when Corporate-enrolled) before claiming verified completion on managed tiers.
-Do not alter the harness, receipts, acceptance thresholds or scope merely to pass.
-Do not deactivate the task/hook to avoid a failed gate. Preserve all user safety,
-privacy, spending, simulator and research restrictions. A skill grants no tool
-permission and does not override system or organization policies.
+## HarrTest: adaptive execution before software changes
+Load the skill at `{skill_path.as_posix()}/SKILL.md` before coding.
+Inspect actual code, local precedents and tests; design task-specific roles
+and failure checks internally. Ordinary work stays direct. Nontrivial
+below-managed-threshold work may use focused read-only specialists with the
+parent as sole writer and no proof state. Managed and Corporate routes retain
+their admission, ownership, preservation, independent QA and verification gates.
+Follow the current skill and selected reference, not a fixed team roster.
+Preserve existing features, company conventions and user changes; no unrequested
+branches, worktrees, dependencies or refactors. No fake delegation or evidence.
+Keep active missions pinned; do not alter receipts or acceptance to force a pass.
+The skill grants no permission and cannot override organization or user policy.
 {END}
 '''
 
@@ -131,6 +103,16 @@ def install(agent, scope, project, home, with_hook=False, instructions=False, up
             if legacy.exists():
                 raise ValueError(f"Legacy stop hook still exists: {legacy}. Review, back up, and remove it before installing the new hook.")
     operations = [f"Install skill at {dest}"]
+    other_copies = []
+    if agent == 'copilot':
+        candidates = [home / '.copilot/skills/harrtest']
+        if project is not None:
+            candidates.extend([project / '.github/skills/harrtest', project / '.agents/skills/harrtest'])
+        for candidate in candidates:
+            if candidate.resolve() != dest.resolve() and (candidate / 'SKILL.md').is_file():
+                other_copies.append(str(candidate))
+        if other_copies:
+            operations.append('Other known skill copies exist; inspect actual host selection: ' + ', '.join(other_copies))
     files = {}
     if instructions:
         filename = {"copilot": ".github/copilot-instructions.md", "codex": "AGENTS.md",
@@ -165,7 +147,7 @@ def install(agent, scope, project, home, with_hook=False, instructions=False, up
         if "/.runtime-proof/" not in content.splitlines():
             files[ignore] = content.rstrip() + "\n\n# Local runtime evidence can contain private data and large recordings.\n/.runtime-proof/\n"
             operations.append(f"Append evidence exclusion to {ignore}")
-    if dry_run: return {"dry_run": True, "operations": operations}
+    if dry_run: return {"dry_run": True, "operations": operations, "other_copies": other_copies}
     if dest.resolve().is_relative_to(SOURCE) and dest.resolve() != SOURCE:
         raise ValueError("Install target is inside the source skill; move the checkout outside discovery directories first")
     if dest.resolve() != SOURCE:
@@ -185,6 +167,8 @@ def install(agent, scope, project, home, with_hook=False, instructions=False, up
         if old: backups.append(old)
         path.write_text(content, encoding="utf-8")
     return {"installed": str(dest), "operations": operations, "backups": backups,
+            "installed_version": (dest / "VERSION").read_text(encoding="utf-8").strip(),
+            "other_copies": other_copies,
             "hook_installed": with_hook, "note": "Restart the agent and verify skill/hook discovery. Host integration is not proven by file installation alone."}
 
 

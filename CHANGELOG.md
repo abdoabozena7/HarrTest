@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Adaptive 5.2 preview: put a concise failure-driven execution strategy in the
+  always-loaded SKILL.md and move managed commands to an on-demand runbook.
+  Add focused-review routing below existing managed thresholds; preserve
+  direct, managed and Corporate gates. Use project-specific QA checks rather
+  than a mandatory generic Python probe. Report duplicate Copilot skill copies
+  and current version; distinguish historical release ZIP from main. Fix the
+  Windows Python 3.10 CLI regression by retaining the inherited environment.
+
 - Require source-grounded internal preflight before coding or delegation:
   trace entrypoints, analogous implementations and tests; derive placement,
   reuse and repository conventions. Design the agent team around task-specific

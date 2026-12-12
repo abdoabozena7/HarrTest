@@ -1,134 +1,121 @@
 ---
 name: harrtest
-description: Deliver maintainable, verified software changes. Inspect existing code and local conventions before edits, design a task-specific internal agent and review strategy, then execute directly or with scoped native owners and independent QA according to intent and risk. No unrequested branches or ceremony. Does not apply to conversation-only requests.
+description: Improve software work by understanding the actual codebase, dynamically designing task-specific execution and independent checks, and preserving project conventions and behavior. Simple tasks stay direct; focused reviews and managed teams are used only when justified. Not for conversation-only requests.
 ---
 
-# HarrTest 5
+# HarrTest 5.2 — adaptive execution preview
 
-> **Role Check:** If your prompt begins with `You own implementation scope` or `You are independent QA`, you are ALREADY an admitted child worker—**do not** run `quickstart`, `integrate`, or spawn subagents; execute your packet directly.
+**Role check:** Admitted Team implementation/QA packets and scoped read-only
+specialist packets are child assignments. Follow your assignment; do not
+re-enter HarrTest, spawn children, or expand the assigned write scope.
 
-## 0. Mandatory Internal Preflight (before implementation or delegation)
+## Start here — internal execution strategy, not a user-facing plan
 
-For every software change, **read the existing code before deciding how or where to write it** and design the execution team privately. This is an internal execution decision, not an extra user-facing plan, approval checkpoint, or compulsory state file. Read [adaptive orchestration and codebase fit](references/adaptive-orchestration.md) for the full protocol.
+Treat the user's request as the product scope. Before implementing, design
+the smallest effective strategy for THIS task. Do not start with a fixed
+team, generic roles, a proof pipeline or a target agent count.
 
-- Inspect applicable repository/directory instructions, actual entrypoint and call path, nearest analogous implementation, tests, configuration and relevant dependency boundaries. Derive where the change belongs, what to reuse, and local naming, types, error handling, logging, dependency injection, testing and architectural conventions from concrete paths/symbols. Inspect existing user changes and preserve them. A README or a passing test alone is insufficient.
-- For existing code, do not write until the integration point, analogous code (or evidence none exists), preserved contracts and local implementation/test conventions are known. Expand inspection when evidence conflicts; do not guess a parallel architecture. If essential source is inaccessible, keep the affected edit blocked/unverified. For greenfield, inspect workspace constraints and document why no precedent exists.
-- Internally map outcomes, dependency order, ownership boundaries, failure modes, independent checks and host capabilities. For each proposed agent, decide what unique output or risk it owns, inputs, read/write scope, completion evidence, and why delegation improves quality. Select roles for this task, not a fixed roster. Decide what to combine, serialize, parallelize or review independently.
-- Apply the threshold below **after sufficient read-only discovery**; reassess if new evidence changes the scope or risk. Do not use file count alone to justify parallel writers or inflate risk to force a team. Direct work still requires this preflight and a final codebase-fit self-check; managed work uses independent QA. Where useful and permitted on managed tiers, add narrowly scoped read-only specialist reviews for distinct risks, without adding writers, replacing formal QA or bypassing any gate.
+1. **Understand the actual project.** For every existing-code change, inspect
+   applicable repo/directory instructions, real entrypoint and callers,
+   nearest analogous implementation, relevant tests and dependencies. Identify
+   the natural owning module/symbol, existing abstractions to reuse, local
+   layering, naming, types, errors, logging, test conventions and preserved
+   behavior. Inspect existing user changes. A README alone is insufficient.
+   If no analogue exists establish that from source; if essential source is
+   inaccessible, do not guess or edit the affected area. Greenfield work
+   checks existing scaffolding and workspace rules. Expand discovery only
+   as necessary to resolve uncertainties.
+2. **Think in failures and decisions, not generic roles.** What could make
+   this result work but still be unacceptable? Identify task-specific risks,
+   unknowns, hard design decisions, dependencies and acceptance outcomes.
+   Compare direct execution, independent specialist review, sequential or
+   parallel owners. Choose the arrangement that catches those failures with
+   the least coordination cost. For each proposed agent specify its unique
+   mission, actual source paths/symbols, inputs, output, allowed write scope
+   (or read-only), dependencies, check and why independence adds value.
+   Omit roles without a distinct purpose. Resolve unknown interfaces before
+   parallel writing; keep coupled invariants and shared assets with one owner.
+3. **Select the route after discovery.** Use the threshold below to constrain
+   execution, not to replace creative decomposition. Use actual native tools,
+   respecting host/model/spending/privacy restrictions. Never simulate agents
+   or invent their results. Reassess on material new evidence.
+4. **Execute and challenge the result.** Use the smallest authorized change,
+   preserve existing features, public contracts, conventions and user changes.
+   No unnecessary refactors, duplicate abstractions, dependencies, branches,
+   worktrees or ceremony. Keep a concise TODO for nontrivial work using the
+   host tracker or existing managed ledger. Inspect the diff against original
+   code precedents, run task-specific checks, fix concrete problems and
+   rerun affected checks. A passing test cannot waive a concrete architecture
+   failure; missing required evidence remains UNVERIFIED.
 
-## 0a. Execution Threshold Contract (`execution-threshold-v1` — Before Ceremony)
+Examples, not a roster: a UI change may need a rendered-interaction reviewer;
+a ranking change may need a ties/ordering reviewer; an experiment may need
+a leakage/control auditor; a company API change may need a compatibility
+reviewer. A tiny fix may need only the parent. Invent the appropriate
+questions and roles for the actual task.
 
-Stay **normal and direct on ordinary daily tasks**. Before creating `.runtime-proof/`, running `quickstart`, spawning **any** `task` subagent, splitting files across owners, or touching git branches/worktrees, evaluate both dimensions ([full contract](references/execution-threshold.md)):
+## Route selection (execution-threshold-v1)
 
-1. **Did the user ask for it? (`user_intent`)**
-   - **Branches & worktrees (`false` by default):** **Never** create or switch git branches or worktrees unless the user explicitly requested a branch or worktree.
-   - **Direct / simple intent:** If the user asks for something straightforward or says no subagents/ceremony, stay in **`direct`** (`0` subagents, `0` `.runtime-proof` files).
-   - **Explicit managed intent:** Escalate on user intent **only** when `HARRTEST_CORPORATE_GOAL` is set or the user explicitly requests subagents, independent QA, Team decomposition, or Corporate root verification.
+Use [the threshold contract](references/execution-threshold.md) before
+spawning or writing proof state. Explicit read-only/direct constraints,
+Corporate enrollment and existing managed risk rules take priority. For
+below-managed-threshold nontrivial work, a concrete independent failure
+question may justify focused-review. Never invent one to obtain an agent.
 
-2. **Does the task itself cross the subagent threshold? (`task_signals`)**
+| Route | Execution |
+| --- | --- |
+| read-only | Inspect/answer only; no edits, workers or proof files. |
+| direct | Parent implements and checks; no workers or proof files. |
+| focused-review | Parent is sole writer; distinct read-only specialists answer material failure questions before or after edits as appropriate. No Team/quickstart or proof state. |
+| managed-single | One native implementation owner + independent formal QA; additional focused advisory specialists when useful. |
+| team-parallel | Disjoint native owners with stable interfaces and independent checks + formal QA; advisory specialists when useful. |
+| corporate | Existing Corporate root, plan/coverage review, owners and QA. |
 
-   | Tier | When It Applies | Subagents | Branches / Worktrees | `.runtime-proof` Ceremony |
-   | --- | --- | --- | --- | --- |
-   | **`read-only`** | Fetching/inspecting/summarizing data without repo edits, code questions, debugging diagnosis, or explicit read-only / single-step plan mode | **0** | **No** | **None** |
-   | **`direct`** *(Default for ordinary work)* | Data-fetching/transformation scripts, API/DB queries, single-page or single-component UI, copy/style/config/docs updates, small 1–3 file greenfield prototypes, or localized 1–3 file bugfixes/features without high-risk shared-contract blast radius | **0** *(main agent executes & checks inline)* | **No** *(unless user asked)* | **None** *(no `quickstart`, `mission.py`, or `team.py`)* |
-   | **`managed-single`** | Cross-cutting change, shared public CLI/API/library contract with a high-risk domain (`security_boundary`, `destructive_migration`, `concurrency_or_recovery`, `strict_performance_or_streaming`, `visual_craft_system`) or 4+ write files, 2+ intersecting high-risk domains, 4+ file / detail-reviewed greenfield app, or user-requested QA | **1 `impl` + 1 `qa`** *(never split into extra writers)* | **No** *(unless user asked)* | `team.py quickstart` |
-   | **`team-parallel`** | User requested team split, **or** 2+ genuinely independent deliverables that **all** satisfy: `disjoint_write_scopes`, `stable_interface`, `independent_checks`, and `estimated_write_files >= 2` | **2+ disjoint owners + 1 `qa`** | **No** *(unless user asked)* | `team.py quickstart` (`tasks: [...]`) or `greenfield` `team.py init` |
-   | **`corporate`** | `HARRTEST_CORPORATE_GOAL` set or explicit Corporate / `schema: 4` root request | **`plan_review` + `coverage_review` + owner(s) + `qa`** | **No** *(unless user asked)* | `corporate-v1` root + `team.py` |
+For borderline tasks, use the read-only CLI without creating a spec file:
+`python -B <skill>/scripts/team.py --project . threshold --kind localized_change --write-files 2`
+Add `--review-question "concrete source-grounded failure question"` only
+when independent scrutiny would improve quality. Never downgrade managed or
+Corporate obligations to focused review. No branch/worktree unless requested.
 
-- **Optional 1-command threshold check** (for borderline tasks, no temp file needed):
-  ```text
-  python -B "<skill_base_dir>/scripts/team.py" --project "." threshold --kind <kind> --write-files <N>
-  ```
-- **Hard anti-bloat rule:** Never split a single page, single data pipeline, or shared invariant across multiple subagents, and never spawn subagents per file or per quality layer.
+## Execute the chosen route
 
-## Direct Execution Workflow (`read-only` & `direct` — Ordinary Daily Tasks)
+- **Read-only/direct:** Inspect and execute directly. For edits, compare
+  source precedents and run the smallest meaningful real check. No native
+  workers or .runtime-proof. For explicit read-only plans return only the
+  requested plan/revision; do not implement.
+- **Focused review:** Follow [adaptive orchestration](references/adaptive-orchestration.md).
+  Parent writes; actual specialist packets include distinct failure questions,
+  source context, read-only product scope and observable evidence. Reconcile
+  actual findings. If native tools are unavailable, perform a separate
+  self-review if allowed; label it non-independent and disclose missing evidence.
+- **Managed existing-code:** Load [managed-execution.md](references/managed-execution.md).
+  Preserve quickstart, baseline, preservation ledger, native owner packets,
+  independent six-layer QA, repair loop and final Team verification. Put actual
+  source precedents, failure questions and task-specific checks in the shared
+  contract, briefs and integration_check. Advisory specialists cannot replace
+  formal QA. Send generated native packets exactly as emitted.
+- **Corporate:** For HARRTEST_CORPORATE_GOAL or explicit schema-4/Corporate
+  request load [corporate-workflow.md](references/corporate-workflow.md);
+  retain original request, reviewed-v1, corporate-v1, plan/coverage reviews,
+  root sealing and final root verification.
+- **Substantial greenfield:** Load [quality-intent.md](references/quality-intent.md)
+  and [production-teams.md](references/production-teams.md); retain reviewed-v1
+  and integration.detail_review for consequential details. Small cohesive
+  greenfield work stays direct.
+- **Specialized tasks:** Load relevant [web](references/web-validation.md),
+  [simulation](references/simulation-validation.md), [builder](references/project-builder.md)
+  or [memory](references/project-context-memory.md) instructions as needed.
+  Existing active seals retain their pinned build and original semantics.
 
-When the threshold resolves to **`read-only`** or **`direct`**:
-1. **Complete the internal preflight:** For read-only requests inspect only what is necessary; for changes, follow the actual call path and compare the nearest existing implementation and tests. Start focused and expand as necessary; no fixed tool-call limit can waive required source evidence. If the user asked for a read-only plan or single-step plan revision, return only that concise plan or revised step and stop.
-2. **Execute directly in the current agent:** Fetch the data or edit/create the target file(s) directly—preserve surrounding behavior, conventions, and error handling without creating `.runtime-proof/` state or spawning workers.
-3. **Verify proportionally:** Run the smallest real check covering the result (script/query execution, targeted test, typecheck, or build). Inspect the actual diff against the source precedents: location, reuse, conventions, compatibility and test style. Fix concrete mismatches before reporting; do not claim independent QA in direct mode.
+## Finish with evidence
 
-## Managed Workflow (`managed-single` & `team-parallel` — Above Threshold Only)
+Inspect changed and new files, compare architecture and local conventions,
+replay affected old behavior and test relevant security, resilience and
+performance invariants. Do not apply filesystem or streaming tests to unrelated
+tasks. Visual work needs real rendered evidence; experiments need reproducible
+measurements and controls. Use the project's actual runner/runtime. Report
+concise outcomes, checks and limitations. For nontrivial work, optionally
+summarize actual delegated roles and findings, not private reasoning. Never
+claim managed verification without passing required gates.
 
-When user intent or task risk crosses into **`managed-single`** or **`team-parallel`**, start as coordinator. Read the adaptive orchestration reference for the preflight; avoid unrelated reference files or redundant `VERSION` reads unless a specialized mode requires them. `team.py quickstart` pins `VERSION` automatically.
-
-### 1. Source-grounded Inspection and Adaptive Team Design
-- Complete the mandatory internal preflight; read affected entrypoints, callers, analogous implementations, repository instructions, config/options, dependencies and adjacent existing tests. Expand to resolve uncertainty before admission.
-- Choose task-specific owners and reviewer responsibilities; record actual source paths/symbols, placement and reuse decisions in the shared contract and owner briefs; list relevant existing files in `read_sources` (or the applicable Team/root source context). Identify what QA must compare against those precedents. Use the existing reviewed decomposition path where required. Supplemental specialists are read-only and advisory; their findings must be reconciled by the coordinator and formal QA.
-- Map every requested behavior, error/no-op boundary, security risk (symlinks/hardlinks/aliasing, relative paths/`chdir`, metadata leakage), and performance/streaming invariant.
-
-### 2. One-Command Pre-Edit Admission (`team.py quickstart`)
-Before **any** product edit, write `.runtime-proof/quickstart.json` and run:
-```text
-python -B "<skill_base_dir>/scripts/team.py" --project "." quickstart --spec .runtime-proof/quickstart.json
-```
-Minimal `.runtime-proof/quickstart.json` (use forward slashes):
-```json
-{
-  "id": "mission",
-  "request": "<exact verbatim user request>",
-  "contract": "<source-backed entrypoint, placement, local analogue/reuse and conventions; shared interfaces, preservation, error, security and performance invariants>",
-  "outputs": ["src/pkg/mod.py", "tests/test_feature.py", "docs/usage.rst"],
-  "read_sources": ["tests/test_existing.py"],
-  "validation_context": [],
-  "baseline_check": {
-    "command": ["{python}", "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests/test_existing.py"],
-    "stdout_contains": "passed",
-    "timeout_seconds": 120
-  },
-  "acceptance_check": {
-    "command": ["{python}", "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests/test_feature.py", "tests/test_existing.py"],
-    "stdout_contains": "passed",
-    "timeout_seconds": 120
-  },
-  "preserved_behavior": {
-    "path": "src/pkg/mod.py",
-    "location": "public CLI/API entrypoint",
-    "behavior": "Unchanged behavior, exit codes, and output format when new opt-in is not used."
-  }
-}
-```
-- **List every file the implementer will edit or create in `outputs`** (product code, new/updated test files, and docs). `quickstart` auto-detects planned new files as absent at baseline, computes SHA-256s for existing files, seals `proof.py`, executes `baseline_check` on untouched source, initializes the `preservation-v1` ledger, registers the `schema: 2` `review-loop-v1` Team, and returns the ready native worker packet(s).
-- Include the evaluated `threshold` object in new quickstart specs, and tailor `brief` (or each task brief) to the actual source precedent, expected output and checks. Keep **one owner (`"impl"`, default)** for cohesive features sharing an invariant. Pass `"tasks": [{"id": "core", "outputs": [...]}, {"id": "cli", "outputs": [...]}]` only when genuinely disjoint deliverables have a stable interface and independent checks.
-- Put read-only contract files that must stay byte-identical in `validation_context`.
-
-### 3. Scoped Native Implementation (`task` -> `handoff --note`)
-- Dispatch each ready packet using the native `task` tool:
-  - `name`: exact packet `task_name` (e.g. `"impl"`)
-  - `prompt`: exact packet `message` (do not summarize or replace it!)
-  - `agent_type`: `"general-purpose"`
-  - `mode`: `"background"` (retain `agent_id`). **Wait discipline:** When no other ready worker packet exists, **end your turn immediately** after launching `task(mode="background")` to await the completion notification—do **not** run extra searches or poll `read_agent` while waiting; once notified, call `read_agent(agent_id, wait=True)` once.
-- **Coordinator rule:** Never edit worker-owned product files directly.
-- **Worker rule:** Use native editor tools (`apply_patch` / `edit` / `create` — never shell redirection) so native `fileEdits` provenance is recorded; run both new and existing tests; fix any warnings-as-errors or test-helper signature bugs; finish with `team.py ... handoff --team mission --task <owner> --note "<summary>"`.
-
-### 4. Integrate & Run Independent 6-Angle Adversarial QA (`integrate` -> `task(qa)` -> `qa-submit`)
-- Run:
-  ```text
-  python -B "<skill_base_dir>/scripts/team.py" --project "." integrate --team mission
-  ```
-- Dispatch the returned `qa` packet via `task` (`name: "qa"`, `prompt`: exact `qa.message`, `agent_type: "general-purpose"`, `mode: "background"`), **end your turn immediately** to await notification, then call `read_agent(qa_agent_id, wait=True)` once.
-- Independent `qa` keeps product files strictly read-only, verifies placement, reuse, layering, style and test conventions against actual original source (not just the implementation summary), inspects `git diff HEAD`, writes & runs an independent adversarial probe in `.runtime-proof/qa_probe.py` covering all **6 layers** (`functionality`, `preservation`, `architecture`, `security`, `performance`, `resilience` + upstream test-suite validity), writes `.runtime-proof/teams/mission/qa-summary.json`, and runs `team.py qa-submit --team mission --summary ... --verdict pass|fail -- <ACTUAL_ARGV>`.
-
-### 5. Owner Repair Loop & Final Verification (`repair` -> `verify`)
-- If `qa` returns `fail`, do **not** stop or edit code as coordinator. Run the printed repair command:
-  ```text
-  python -B "<skill_base_dir>/scripts/team.py" --project "." repair --team mission --task <owner> --evidence .runtime-proof/teams/mission/qa-evidence.json --observation "<scoped fix plan>" --refresh-note "<source diagnosis>"
-  ```
-- Send the returned `packet.message` to the original owner's `agent_id` with `write_agent` + `read_agent(wait=True)`, re-run `integrate`, and send the fresh `qa` packet to the original `qa` `agent_id` with `write_agent` + `read_agent(wait=True)` so `qa` re-runs fresh checks and resolves every prior finding ID. (For evidence-only blockers with `owner: null`, resume `qa` without dummy product edits.)
-- Finally run:
-  ```text
-  python -B "<skill_base_dir>/scripts/team.py" --project "." verify --team mission
-  ```
-  Claim verified completion **only** when `verify` returns `"passed": true` and all required checks pass on current source.
-
-## Quality & Preservation Invariants
-- **Codebase fit:** A working change is not sufficient if it duplicates an existing abstraction, bypasses the intended entrypoint, violates local contracts or conventions, or scatters behavior across unexpected modules. Match the closest valid project precedent; justify necessary deviations in terms of the request, policy or correctness. Reject concrete architecture-fit failures even when tests pass.
-- **Preservation:** Replay unchanged paths, empty inputs, and rejected/error operations; partial failures must leave existing files/state byte-identical and clean up temporary files.
-- **Security:** Enforce destination symlink/hardlink/alias rejection, relative-path anchoring against initial invocation directory, and strict schema non-leakage.
-- **Performance:** Zero extra traversal or I/O when an opt-in is unused; for streaming features, flush incrementally per item without O(N) serialized buffering.
-- **Anti-Theater Tests:** Derive expected results from the contract, not the implementation; verify newly added upstream tests actually pass under project warning/runner settings without broken mocks or signatures.
-
-## Specialized Modes (Load Reference Only When Needed)
-- **Enrolled Corporate Root (`HARRTEST_CORPORATE_GOAL` set or explicit schema-4 Corporate request):** Read [corporate-workflow.md](references/corporate-workflow.md). Save/reuse original request, use `decomposition: "reviewed-v1"` and `root_protocol: "corporate-v1"`, run `plan_review` and `coverage_review`, and `root_gate.py seal` before `team.py packets`, then `root_gate.py verify` at completion.
-- **New Product from Scratch (`greenfield`):** Read [quality-intent.md](references/quality-intent.md) and [production-teams.md](references/production-teams.md). Use `kind: "greenfield"`, `decomposition: "reviewed-v1"`, and `integration.detail_review` for visual/consequential details.
-- **Browser / Simulation / Multi-Stage Builder / Memory:** Read [web-validation.md](references/web-validation.md), [simulation-validation.md](references/simulation-validation.md), [project-builder.md](references/project-builder.md), or [project-context-memory.md](references/project-context-memory.md).
+Full guidance: [adaptive orchestration](references/adaptive-orchestration.md).

@@ -39,6 +39,17 @@ class VersionGuardTests(unittest.TestCase):
     def test_exact(self):
         self.assertEqual(self.check()['status'], 'LATEST_VERIFIED')
 
+    def test_packaged_verification_excludes_only_known_benchmark_inputs(self):
+        tree = copy.deepcopy(self.tree)
+        for name in ('scripts/corporate_benchmark.py', 'tests/test_corporate_benchmark.py', 'assets/corporate/cases.json'):
+            tree['tree'].append({'path': name, 'sha': version_guard.git_blob_sha(b'benchmark'), 'type': 'blob'})
+        self.assertEqual(self.check(tree)['status'], 'STOP_INSTALLED_SKILL_DIFFERS')
+        r = version_guard.compare_installed(self.root, tree, '2.4.0', REVISION, packaged=True)
+        self.assertEqual(r['status'], 'LATEST_VERIFIED')
+        self.assertFalse(r['host_skill_invocation_verified'])
+        (self.root / 'SKILL.md').write_text('wrong skill')
+        self.assertEqual(version_guard.compare_installed(self.root, tree, '2.4.0', REVISION, packaged=True)['status'], 'STOP_INSTALLED_SKILL_DIFFERS')
+
     def test_crlf_does_not_hide_mismatch(self):
         (self.root / 'SKILL.md').write_bytes(self.contents['SKILL.md'].replace(b'\n', b'\r\n'))
         r = self.check()

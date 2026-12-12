@@ -32,7 +32,7 @@ def fetch_json(url: str) -> dict:
         return strict_io.loads(response.read().decode('utf-8'))
 
 
-def compare_installed(root: Path, tree: dict, remote_version: str, revision: str) -> dict:
+def compare_installed(root: Path, tree: dict, remote_version: str, revision: str, *, packaged=False) -> dict:
     if not isinstance(tree, dict) or tree.get('truncated') is not False or not isinstance(tree.get('tree'), list):
         raise ValueError('Remote tree missing or truncated')
     if not isinstance(revision, str) or len(revision) != 40 or any(c not in '0123456789abcdef' for c in revision):
@@ -50,6 +50,12 @@ def compare_installed(root: Path, tree: dict, remote_version: str, revision: str
         if not isinstance(sha, str) or len(sha) != 40 or any(c not in '0123456789abcdef' for c in sha):
             raise ValueError('Invalid remote blob hash')
         entries[key] = sha
+    # The official package excludes only the independent Corporate benchmark inputs.
+    # Full-source verification remains the default; packaged mode is explicit.
+    if packaged:
+        entries = {name: sha for name, sha in entries.items()
+                   if name not in {'scripts/corporate_benchmark.py', 'tests/test_corporate_benchmark.py'}
+                   and not name.startswith('assets/corporate/')}
     if 'VERSION' not in entries or 'SKILL.md' not in entries or 'scripts/version_guard.py' not in entries:
         raise ValueError('Remote tree lacks required skill files')
     if not isinstance(remote_version, str) or not remote_version.strip():
@@ -97,11 +103,11 @@ def compare_installed(root: Path, tree: dict, remote_version: str, revision: str
             'remote_revision': revision, 'remote_files': len(entries), 'exact_files': exact,
             'crlf_normalized_files': normalized, 'missing': missing, 'modified': modified,
             'unexpected_files': sorted(extras), 'read_only': True,
-            'host_skill_invocation_verified': False,
+            'host_skill_invocation_verified': False, 'packaged': packaged,
             'warning': 'Confirm separate actual host skill invocation. Matching source files alone do not prove the model obeyed the skill or improved outcomes.'}
 
 
-def inspect(root: Path, repo: str = REPO, fetch=fetch_json) -> dict:
+def inspect(root: Path, repo: str = REPO, fetch=fetch_json, *, packaged=False) -> dict:
     if not isinstance(repo, str) or '/' not in repo or any(not s or not all(c.isalnum() or c in '-_.' for c in s) for s in repo.split('/')) or len(repo.split('/')) != 2:
         raise ValueError('Expected GitHub owner/repo')
     base = f'https://api.github.com/repos/{repo}'
@@ -122,16 +128,17 @@ def inspect(root: Path, repo: str = REPO, fetch=fetch_json) -> dict:
     if git_blob_sha(version_bytes) != version_entry['sha']:
         raise ValueError('Remote VERSION contents did not match remote tree')
     version = version_bytes.decode('utf-8-sig').strip()
-    return compare_installed(root, tree, version, revision)
+    return compare_installed(root, tree, version, revision, packaged=packaged)
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--installed', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--repo', default=REPO)
+    parser.add_argument('--packaged', action='store_true', help='Verify official packaged/installed skill (excludes benchmark-only inputs)')
     args = parser.parse_args(argv)
     try:
-        report = inspect(args.installed, args.repo)
+        report = inspect(args.installed, args.repo, packaged=args.packaged)
     except (OSError, ValueError, KeyError, TypeError, UnicodeDecodeError, binascii.Error, URLError, HTTPError) as exc:
         print(json.dumps({'status': 'STOP_LATEST_UNVERIFIED', 'error': str(exc), 'read_only': True}, indent=2))
         return 2

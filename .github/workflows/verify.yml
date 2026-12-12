@@ -63,7 +63,8 @@ jobs:
               for required in ('scripts/mission.py', 'assets/templates/mission.json',
                                'references/feature-preservation-and-completion.md', 'tests/test_mission.py',
                                'scripts/execution_gate.py', 'assets/templates/execution-threshold.json',
-                               'references/execution-threshold.md', 'tests/test_execution_gate.py'):
+                               'references/execution-threshold.md', 'tests/test_execution_gate.py',
+                               'references/adaptive-orchestration.md', 'references/managed-execution.md'):
                   assert 'harrtest/' + required in names, required
           PY
       - name: Upload complete skill ZIP

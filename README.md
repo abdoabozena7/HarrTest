@@ -27,8 +27,9 @@ codebase-fit preflight](references/adaptive-orchestration.md): trace the actual
 entrypoint and nearest analogous implementation, identify placement, reusable
 abstractions and local conventions, then choose task-specific owners and checks.
 This is not another user-facing planning phase. Direct tasks retain zero native
-workers; managed tasks may use focused read-only specialists for distinct risks,
-while the existing independent QA and evidence gates remain mandatory. Passing
+workers. Nontrivial below-managed-threshold tasks can use focused-review: the
+parent writes and distinct native read-only reviewers answer concrete questions,
+without proof ceremony. Managed independent QA and evidence gates remain mandatory. Passing
 tests alone cannot waive a concrete architecture-fit failure.
 
 ![HarrTest workflow: record intent and baseline, dispatch scoped owners, integrate, run independent QA, and verify current evidence. Failed checks go back to the responsible owner.](visual/workflow.svg)
@@ -94,15 +95,7 @@ experiment ([plain frame](visual/comparison/without-harrtest.png) ·
 
 ## Install
 
-Download the single installable [`skill.zip` for HarrTest 5.1 Preview](https://github.com/abdoabozena7/HarrTest/releases/download/v5.1.0-rc.1/skill.zip).
-Extract it to get the `harrtest` folder, including its Python 3.10+ scripts
-and references. If you already use HarrTest, update your existing installation
-instead of adding a second copy.
-
-To hand this to an agent, point it to the [5.1 Preview release](https://github.com/abdoabozena7/HarrTest/releases/tag/v5.1.0-rc.1)
-and ask it to install the `harrtest` skill for the current project, confirm it
-loaded that copy, and use it for the next task. Reload skill discovery or open
-a fresh chat if the host does not pick it up in the current session.
+**Current development preview: 5.2.0 on main.** The historical [5.1 preview release](https://github.com/abdoabozena7/HarrTest/releases/tag/v5.1.0-rc.1) does not contain the current adaptive routing. Do not reinstall that ZIP to update to main. Clone or download current main outside the project's skill directories. Update the existing installation rather than adding a second copy.
 
 To install from `main` with the Agent Skills CLI:
 
@@ -111,20 +104,30 @@ npx skills add https://github.com/abdoabozena7/HarrTest --skill harrtest
 ```
 
 For a project-scoped Copilot install on Windows, run from the target project
-using the bundled installer from the extracted folder:
+using the bundled installer from a current main checkout:
 
 ```powershell
 py -3 C:\path\to\harrtest\scripts\install.py --agent copilot --scope project --project . --update --dry-run
 py -3 C:\path\to\harrtest\scripts\install.py --agent copilot --scope project --project . --update
 ```
 
-Review the dry run before installing. Reload skill discovery and confirm
-that your host loaded the project copy with `VERSION` set to `5.1.0`. Use the
-release tag or its asset digest to identify the preview build. Keep active
-missions pinned to the build that sealed their contracts. Optional instructions
+Review the dry run before installing. Check reported other copies; do not delete
+company instructions or active pinned builds. Reload skill discovery and ask the
+host to show the actual loaded SKILL.md path and VERSION (5.2.0 on current main).
+Run the read-only installed copy's version guard with `--packaged` to verify its
+files against main. A matching version or fresh chat alone does not prove actual
+skill invocation. Keep active missions pinned to the build that sealed them. Optional instructions
 and hooks are described in the [workflow guide](references/corporate-workflow.md).
 
 ## Start a task
+
+For a read-only installation diagnosis, ask the host to identify its actual
+loaded skill path and run `python -B <loaded-skill>/scripts/version_guard.py --packaged`.
+For a complete main checkout (not a packaged install), omit `--packaged`.
+A stale or duplicate copy must be resolved before attributing behavior to the
+current skill. The verifier attests bytes, not actual host invocation.
+
+Compare the skill with a direct adaptive prompt using the [trial guide](references/adaptive-comparison.md).
 
 Give your host the original task and invoke the skill:
 
