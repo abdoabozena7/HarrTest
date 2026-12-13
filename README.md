@@ -1,4 +1,8 @@
-# HarrTest 5
+# HarrTest v5.2.0
+
+[![Version: 5.2.0](https://img.shields.io/badge/version-5.2.0-blue)](VERSION) [![Status: Preview](https://img.shields.io/badge/status-preview-orange)](CHANGELOG.md)
+
+**Current version on `main`: 5.2.0 — Adaptive Execution Preview.**
 
 HarrTest is one installable coding-agent skill: **`harrtest`**. The Corporate
 workflow is part of version 5, not a separate skill or edition. It starts with
@@ -6,7 +10,8 @@ the existing project's architecture, contracts, and measured baseline. It
 assigns independent changes to native implementation owners and uses separate
 QA to verify the integrated result on current source.
 
-The 5.1 preview adds a scoped
+Version 5.2.0 introduces adaptive execution and focused specialist review,
+while retaining the scoped
 [Feature Preservation Contract and Completion Ledger](references/feature-preservation-and-completion.md).
 HarrTest replays relevant old behavior, keeps unresolved destructive decisions
 scoped, and refuses verified completion while mandatory work or evidence is open.
