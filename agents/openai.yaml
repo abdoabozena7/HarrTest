@@ -1,4 +1,4 @@
 interface:
   display_name: "HarrTest"
   short_description: "Understand the project, choose adaptive execution and verify task-specific risks."
-  default_prompt: "Use HarrTest: inspect the actual code and local precedents, design task-specific roles and failure checks internally, then choose direct, focused read-only review, or managed execution. Preserve project conventions, features and required verification gates."
+  default_prompt: "Use HarrTest: inspect the actual code and local precedents, design task-specific roles and failure checks internally, then choose direct, focused read-only review, or managed execution. Reconcile investigation findings and check the proposed solution against local conventions before the first product edit; infer maintained-code constraints without automatic Corporate enrollment. Preserve project conventions, features and required verification gates."

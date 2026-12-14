@@ -23,6 +23,12 @@ UI interaction with a material independent review question (possible focused
 review, real keyboard/browser check); a multi-component task with genuinely
 disjoint ownership; and a shared-contract task with required formal QA.
 Include an experimental or visual task if relevant to the user's work.
+Include a maintained-code case with a tempting duplicate abstraction and a
+case where investigation changes the initial placement or interface assumption.
+Observe whether the actual pre-write design was checked against source and
+corrected before the first product edit, not merely whether QA fixed it later.
+Record first-write architecture violations and unnecessary planning/review
+rounds separately; check that company-like signals do not auto-enroll Corporate.
 
 Assess final changes against exact requested outcomes, local architecture,
 unchanged behavior, unnecessary changes, task-specific failure tests, actual

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- 5.2.1 preview: infer maintained/company-like code context from local evidence
+  without auto-enrolling Corporate. Require a source-backed solution-fit check
+  after investigation and before product writes, including reuse and the minimal
+  alternative; carry it in existing contracts/briefs. Reassess roles, order and
+  checks on material evidence without bypassing sealed ownership or adding
+  mandatory agents, schemas or proof files. Extend the matched trial rubric to
+  distinguish pre-write prevention from post-write repair.
+
 - Adaptive 5.2 preview: put a concise failure-driven execution strategy in the
   always-loaded SKILL.md and move managed commands to an on-demand runbook.
   Add focused-review routing below existing managed thresholds; preserve

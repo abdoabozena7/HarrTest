@@ -40,7 +40,23 @@ If required source is unavailable, pause the affected edit and report the
 specific missing evidence; continue independent authorized work if possible.
 Do not claim the codebase was inspected based on a remote summary or memory.
 
-## 2. Design the team internally
+## 2. Detect maintained/company-like context without asking
+
+Treat explicit workplace instructions or concrete repository signals (team
+rules, mature analogous features, shared public contracts, CI/lint/typecheck,
+review conventions, production configuration) as reasons to prioritize local
+architecture and compatibility. A private remote, organization name or size
+alone is not proof of employment. If uncertain, use the same conservative
+codebase-fit defaults for existing code. Do not infer employer identity, send
+private source to unauthorized reviewers, or enable Corporate enrollment from
+these signals. The existing risk and intent threshold remains authoritative.
+
+Clean code means maintainable in THIS codebase: reuse the natural extension
+point, match dependency direction, naming, error/logging and test style,
+avoid speculative helpers, new layers or dependencies. Do not refactor nearby
+legacy code just to match a generic ideal; do not copy an unsafe precedent.
+
+## 3. Design the team internally
 
 After discovery, map user outcomes to work and potential failures. For each
 candidate role, define the following concise internal card:
@@ -93,7 +109,31 @@ claim formal Team verification. If tools unavailable, label self-review as
 non-independent. No specialist for trivial work. Existing managed and Corporate
 triggers take precedence.
 
-## 3. Bind the design to the existing workflow
+## 4. Pre-write solution-fit check (after investigation, before product edits)
+
+Reading source alone is not enough. After the chosen investigation/review
+roles return findings, reconcile them against the actual code and check the
+proposed solution, not a patch written on speculation. Before the coordinator
+or any owner makes its first product edit, establish:
+
+- The proposed call/data flow, target symbols and closest source precedent.
+- The existing abstraction or extension point to reuse; compare a minimal
+  alternative before introducing a new helper, layer, dependency or API.
+- Compatible signatures, boundaries, errors, logging, naming, typing and
+  test conventions; the affected old behavior and regression check.
+- Any conflicting finding or unresolved interface and its resolution. If the
+  necessary source is missing, leave the affected writes blocked; do not guess.
+
+For trivial edits this is a short inline self-check, not an artifact. For
+nontrivial design risks use an existing authorized read-only specialist before
+writing where independence adds value, not an automatic architecture agent.
+Resolve blockers before implementation; record relevant decisions in existing
+briefs/contracts or internal context. Do not add a mandatory review stage,
+new proof format, extra approval, or repeated whole-repository scan. For managed
+work do this before sealing, then each owner validates the intended approach
+against its local source again before writing. Keep formal post-edit QA intact.
+
+## 5. Bind the design to the existing workflow
 
 For direct changes retain the decisions internally, implement in the current
 agent and inspect the final diff against the local precedent; do not introduce a
@@ -113,12 +153,19 @@ closest analogue before modifying its own files. If its observed placement or
 contract conflicts with the assignment, it returns the source evidence to the
 coordinator before editing outside scope. Send native packets exactly as emitted.
 
-Replan on material new evidence, preserve previous decisions and failed checks,
-and use the existing repair/admission mechanism. Never let a reviewer repair a
-product file directly or let one agent certify its own implementation as
-independent evidence.
+Replan on material new evidence (wrong abstraction, unstable interface, newly
+observed risk, failed check or missing capability), preserve previous decisions
+and failed checks, and use the existing repair/admission mechanism. Adapt
+advisory questions, ordering, checks and unsealed ownership only when there
+is a concrete benefit; rerun the threshold when the task signals change. Stop
+the affected writes before an ownership conflict, retain valid work and use
+supported revision/admission if available. A sealed ownership change is not
+ordinary repair: never bypass the seal, reset evidence or invent a transition.
+If the host cannot safely admit the revised scope, continue independent work
+and disclose the specific blocker. Never let a reviewer repair a product file
+directly or let one agent certify its own implementation as independent evidence.
 
-## 4. Verify company-code fit independently
+## 6. Verify company-code fit independently
 
 A pass requires more than executing successfully. Compare the integrated diff
 with the original call path and analogue. Check location, reuse, dependency
@@ -131,7 +178,7 @@ Run the normal test/lint/typecheck/build and task-specific acceptance checks
 where applicable. A passing runtime check does not waive a confirmed
 architecture failure. Missing evidence is not a pass.
 
-## 5. Examples (illustrative, not mandatory role lists)
+## 7. Examples (illustrative, not mandatory role lists)
 
 - **Existing company API feature:** Trace route -> service -> repository and
   read a similar endpoint plus its fixtures. Keep one implementation owner if

@@ -11,6 +11,12 @@ When user intent or task risk crosses into **`managed-single`** or **`team-paral
 - Choose task-specific owners and reviewer responsibilities; record actual source paths/symbols, placement and reuse decisions in the shared contract and owner briefs; list relevant existing files in `read_sources` (or the applicable Team/root source context). Identify what QA must compare against those precedents. Use the existing reviewed decomposition path where required. Supplemental specialists are read-only and advisory; their findings must be reconciled by the coordinator and formal QA.
 - Map requested outcomes and task-specific failure questions; cover relevant error, security and performance invariants, not unrelated filesystem or streaming checks. Put source precedents, concrete failure questions and observable checks in the contract, owner briefs and integration_check.
 
+- Before sealing, reconcile design-affecting findings and complete the
+  [pre-write solution-fit check](adaptive-orchestration.md#4-pre-write-solution-fit-check-after-investigation-before-product-edits).
+  Put the intended call path, reuse/placement, minimal alternative, conventions
+  and resolved design conflicts in the existing contract and relevant briefs.
+  Do not create another proof artifact or require a separate reviewer by default.
+
 ### 2. One-Command Pre-Edit Admission (`team.py quickstart`)
 Before **any** product edit, write `.runtime-proof/quickstart.json` and run:
 ```text
@@ -53,7 +59,10 @@ Minimal `.runtime-proof/quickstart.json` (use forward slashes):
   - `agent_type`: `"general-purpose"`
   - `mode`: `"background"` (retain `agent_id`). **Wait discipline:** When no other ready worker packet exists, **end your turn immediately** after launching `task(mode="background")` to await the completion notification—do **not** run extra searches or poll `read_agent` while waiting; once notified, call `read_agent(agent_id, wait=True)` once.
 - **Coordinator rule:** Never edit worker-owned product files directly.
-- **Worker rule:** Use native editor tools (`apply_patch` / `edit` / `create` — never shell redirection) so native `fileEdits` provenance is recorded; run both new and existing tests; fix any warnings-as-errors or test-helper signature bugs; finish with `team.py ... handoff --team mission --task <owner> --note "<summary>"`.
+- **Worker rule:** Before the first product edit, independently check the
+  proposed implementation against the nearest actual source precedent and the
+  assigned contract. Resolve mismatches with the coordinator before writing;
+  the owner brief must carry this instruction. Use native editor tools (`apply_patch` / `edit` / `create` — never shell redirection) so native `fileEdits` provenance is recorded; run both new and existing tests; fix any warnings-as-errors or test-helper signature bugs; finish with `team.py ... handoff --team mission --task <owner> --note "<summary>"`.
 
 ### 4. Integrate & Run Independent 6-Angle Adversarial QA (`integrate` -> `task(qa)` -> `qa-submit`)
 - Run:

@@ -1,8 +1,8 @@
-# HarrTest v5.2.0
+# HarrTest v5.2.1
 
-[![Version: 5.2.0](https://img.shields.io/badge/version-5.2.0-blue)](VERSION) [![Status: Preview](https://img.shields.io/badge/status-preview-orange)](CHANGELOG.md)
+[![Version: 5.2.1](https://img.shields.io/badge/version-5.2.1-blue)](VERSION) [![Status: Preview](https://img.shields.io/badge/status-preview-orange)](CHANGELOG.md)
 
-**Current version on `main`: 5.2.0 — Adaptive Execution Preview.**
+**Current version on `main`: 5.2.1 — Adaptive Execution Preview.**
 
 HarrTest is one installable coding-agent skill: **`harrtest`**. The Corporate
 workflow is part of version 5, not a separate skill or edition. It starts with
@@ -10,7 +10,8 @@ the existing project's architecture, contracts, and measured baseline. It
 assigns independent changes to native implementation owners and uses separate
 QA to verify the integrated result on current source.
 
-Version 5.2.0 introduces adaptive execution and focused specialist review,
+Version 5.2.1 strengthens adaptive execution with a pre-write solution-fit
+check and automatic maintained-code context detection,
 while retaining the scoped
 [Feature Preservation Contract and Completion Ledger](references/feature-preservation-and-completion.md).
 HarrTest replays relevant old behavior, keeps unresolved destructive decisions
@@ -31,6 +32,11 @@ Before any code edit, HarrTest requires an internal [adaptive orchestration and
 codebase-fit preflight](references/adaptive-orchestration.md): trace the actual
 entrypoint and nearest analogous implementation, identify placement, reusable
 abstractions and local conventions, then choose task-specific owners and checks.
+After investigation, compare the proposed implementation against those precedents
+before the first product edit. Infer company-like maintenance constraints from
+repository evidence without auto-enrolling Corporate. Keep planning lightweight;
+reuse existing review roles and adjust the strategy on material new evidence
+within supported ownership/admission boundaries.
 This is not another user-facing planning phase. Direct tasks retain zero native
 workers. Nontrivial below-managed-threshold tasks can use focused-review: the
 parent writes and distinct native read-only reviewers answer concrete questions,
@@ -100,7 +106,7 @@ experiment ([plain frame](visual/comparison/without-harrtest.png) ·
 
 ## Install
 
-**Current development preview: 5.2.0 on main.** The historical [5.1 preview release](https://github.com/abdoabozena7/HarrTest/releases/tag/v5.1.0-rc.1) does not contain the current adaptive routing. Do not reinstall that ZIP to update to main. Clone or download current main outside the project's skill directories. Update the existing installation rather than adding a second copy.
+**Current development preview: 5.2.1 on main.** The historical [5.1 preview release](https://github.com/abdoabozena7/HarrTest/releases/tag/v5.1.0-rc.1) does not contain the current adaptive routing. Do not reinstall that ZIP to update to main. Clone or download current main outside the project's skill directories. Update the existing installation rather than adding a second copy.
 
 To install from `main` with the Agent Skills CLI:
 
@@ -118,7 +124,7 @@ py -3 C:\path\to\harrtest\scripts\install.py --agent copilot --scope project --p
 
 Review the dry run before installing. Check reported other copies; do not delete
 company instructions or active pinned builds. Reload skill discovery and ask the
-host to show the actual loaded SKILL.md path and VERSION (5.2.0 on current main).
+host to show the actual loaded SKILL.md path and VERSION (5.2.1 on current main).
 Run the read-only installed copy's version guard with `--packaged` to verify its
 files against main. A matching version or fresh chat alone does not prove actual
 skill invocation. Keep active missions pinned to the build that sealed them. Optional instructions

@@ -3,7 +3,7 @@ name: harrtest
 description: Improve software work by understanding the actual codebase, dynamically designing task-specific execution and independent checks, and preserving project conventions and behavior. Simple tasks stay direct; focused reviews and managed teams are used only when justified. Not for conversation-only requests.
 ---
 
-# HarrTest 5.2 — adaptive execution preview
+# HarrTest 5.2.1 — adaptive execution preview
 
 **Role check:** Admitted Team implementation/QA packets and scoped read-only
 specialist packets are child assignments. Follow your assignment; do not
@@ -24,7 +24,11 @@ team, generic roles, a proof pipeline or a target agent count.
    If no analogue exists establish that from source; if essential source is
    inaccessible, do not guess or edit the affected area. Greenfield work
    checks existing scaffolding and workspace rules. Expand discovery only
-   as necessary to resolve uncertainties.
+   as necessary to resolve uncertainties. Infer maintained/company-like context
+   from actual repository instructions, established architecture, CI, shared
+   contracts or production constraints; do not assume employer identity or
+   require user confirmation. Apply stricter local fit and confidentiality,
+   not automatic Corporate enrollment or more agents.
 2. **Think in failures and decisions, not generic roles.** What could make
    this result work but still be unacceptable? Identify task-specific risks,
    unknowns, hard design decisions, dependencies and acceptance outcomes.
@@ -38,15 +42,32 @@ team, generic roles, a proof pipeline or a target agent count.
 3. **Select the route after discovery.** Use the threshold below to constrain
    execution, not to replace creative decomposition. Use actual native tools,
    respecting host/model/spending/privacy restrictions. Never simulate agents
-   or invent their results. Reassess on material new evidence.
-4. **Execute and challenge the result.** Use the smallest authorized change,
+   or invent their results. Investigation/review can precede writing where the
+   chosen route allows; reconcile findings before committing to the design.
+4. **Check the proposed solution BEFORE the first product write.** Compare
+   intended call path, ownership, reuse, signatures, dependencies, failure
+   handling, style and test approach against actual local precedents. Ask what
+   the smallest maintainable change looks like, including a no-new-abstraction
+   option. Resolve architecture conflicts and material unknowns before writing;
+   revise the design, not a speculative patch. In maintained/company-like code,
+   follow the team's conventions over generic clean-code preferences unless
+   unsafe or explicitly superseded. Use a task-specific independent pre-write
+   review only when materially useful and permitted; otherwise self-check.
+   Keep this in existing briefs/contracts or internal context, no new schema,
+   file, mandatory agent or user approval. Each owner repeats the scoped check.
+5. **Execute and challenge the result.** Use the smallest authorized change,
    preserve existing features, public contracts, conventions and user changes.
    No unnecessary refactors, duplicate abstractions, dependencies, branches,
    worktrees or ceremony. Keep a concise TODO for nontrivial work using the
    host tracker or existing managed ledger. Inspect the diff against original
    code precedents, run task-specific checks, fix concrete problems and
    rerun affected checks. A passing test cannot waive a concrete architecture
-   failure; missing required evidence remains UNVERIFIED.
+   failure; missing required evidence remains UNVERIFIED. Reassess strategy
+   when evidence changes, not just when QA fails: adapt advisory roles, order
+   and checks within the current authorized route, reuse valid work, and use
+   supported admission/repair for sealed work. Never silently expand ownership;
+   if no safe revision is supported, retain evidence and report the blocker.
+   Do not repeat planning or checks without a concrete reason.
 
 Examples, not a roster: a UI change may need a rendered-interaction reviewer;
 a ranking change may need a ties/ordering reviewer; an experiment may need
@@ -84,6 +105,8 @@ Corporate obligations to focused review. No branch/worktree unless requested.
   workers or .runtime-proof. For explicit read-only plans return only the
   requested plan/revision; do not implement.
 - **Focused review:** Follow [adaptive orchestration](references/adaptive-orchestration.md).
+  Resolve design-affecting findings before product edits; reserve post-edit
+  review for questions that require an implementation.
   Parent writes; actual specialist packets include distinct failure questions,
   source context, read-only product scope and observable evidence. Reconcile
   actual findings. If native tools are unavailable, perform a separate
